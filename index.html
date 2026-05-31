@@ -103,6 +103,17 @@ main{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
 .lm{font-size:11px;color:var(--text3)}
 .del{background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;border-radius:4px;transition:color .15s;font-size:18px;flex-shrink:0}
 .del:hover{color:var(--red)}
+.add-tabs{display:flex;gap:0;margin-bottom:1.5rem;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.add-tab{flex:1;padding:11px;border:none;background:var(--surface2);color:var(--text2);font-size:13px;font-weight:500;font-family:var(--font);cursor:pointer;transition:all .15s}
+.add-tab:hover{background:var(--surface);color:var(--text)}
+.add-tab.active{background:var(--surface);color:var(--text);box-shadow:inset 0 -2px 0 var(--red)}
+.add-section{display:none}.add-section.active{display:block}
+.manual-form .pv-f input,.manual-form .pv-f textarea,.manual-form .pv-f select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface);color:var(--text);font-size:13px;font-family:var(--mono);outline:none;resize:vertical;line-height:1.5}
+.manual-form .pv-f select{font-family:var(--font)}
+.manual-form .pv-f textarea{min-height:60px}
+.manual-form .pv-f input:focus,.manual-form .pv-f textarea:focus{border-color:var(--text)}
+.manual-form .pv-f{margin-bottom:12px}
+.manual-form .pv-f label{font-size:11px;color:var(--text3);display:block;margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 @media(max-width:600px){
   .stats-bar{grid-template-columns:repeat(2,1fr)}
   .hi{height:auto;padding:12px 0;flex-direction:column;gap:10px}
@@ -140,8 +151,8 @@ main{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
 
   <div id="page-add" class="page">
     <div class="ksetup" id="ksetup">
-      <h3>🔑 設定 Claude API Key</h3>
-      <p>用來自動解析你貼上的學習軟體輸出。Key 只存在你的瀏覽器，不會上傳。<br>
+      <h3>🔑 設定 Groq API Key（自動解析用）</h3>
+      <p>Key 只存在你的瀏覽器，不會上傳。<br>
       前往 <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> 免費取得 Groq API Key（完全免費、速度超快）。</p>
       <div class="krow">
         <input type="password" id="ki" placeholder="gsk_...">
@@ -149,26 +160,53 @@ main{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
       </div>
       <div class="kst" id="kst">✓ API Key 已儲存</div>
     </div>
-    <div class="acard">
-      <h2>貼上學習軟體的分析結果</h2>
-      <p class="sub">把英文學習軟體給的錯誤分析貼上來，AI 會自動提取所有資訊。</p>
-      <textarea class="paste" id="paste-in" placeholder="貼上包含錯誤句、正確句、解釋、難度、例句的分析文字..."></textarea>
-      <div class="loading" id="loading">
-        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-        <span>AI 正在解析中...</span>
-      </div>
-      <button class="parse-btn" id="parse-btn" onclick="doparse()">✨ AI 自動解析</button>
-      <div class="divider">解析完成後在下方確認並儲存</div>
-      <div class="preview" id="preview">
-        <div class="pv-title">✦ 解析結果 — 請確認後儲存</div>
-        <div class="pv-f"><label>❌ 錯誤句子</label><input type="text" id="pw"></div>
-        <div class="pv-f"><label>✅ 正確句子</label><input type="text" id="pc"></div>
-        <div class="pv-f"><label>📝 中文解釋</label><textarea id="pe"></textarea></div>
-        <div class="pv-f"><label>📊 難度等級</label>
-          <select id="pl"><option>初級</option><option>中級</option><option>高級</option></select>
+
+    <div class="add-tabs">
+      <button class="add-tab active" onclick="switchAddTab(this,'ai')">✨ AI 自動解析</button>
+      <button class="add-tab" onclick="switchAddTab(this,'manual')">✏️ 手動輸入</button>
+    </div>
+
+    <!-- AI 自動解析 -->
+    <div class="add-section active" id="tab-ai">
+      <div class="acard">
+        <h2>貼上學習軟體的分析結果</h2>
+        <p class="sub">把英文學習軟體給的錯誤分析貼上來，AI 會自動提取所有資訊。</p>
+        <textarea class="paste" id="paste-in" placeholder="貼上包含錯誤句、正確句、解釋、難度、例句的分析文字..."></textarea>
+        <div class="loading" id="loading">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <span>AI 正在解析中...</span>
         </div>
-        <div class="pv-f"><label>💡 類似例句（每行一句）</label><textarea id="pex" style="min-height:70px"></textarea></div>
-        <button class="save-btn" onclick="saveEntry()">✓ 儲存到複習本</button>
+        <button class="parse-btn" id="parse-btn" onclick="doparse()">✨ AI 自動解析</button>
+        <div class="divider">解析完成後在下方確認並儲存</div>
+        <div class="preview" id="preview">
+          <div class="pv-title">✦ 解析結果 — 請確認後儲存</div>
+          <div class="pv-f"><label>❌ 錯誤句子</label><input type="text" id="pw"></div>
+          <div class="pv-f"><label>✅ 正確句子</label><input type="text" id="pc"></div>
+          <div class="pv-f"><label>📝 中文解釋</label><textarea id="pe"></textarea></div>
+          <div class="pv-f"><label>📊 難度等級</label>
+            <select id="pl"><option>初級</option><option>中級</option><option>高級</option></select>
+          </div>
+          <div class="pv-f"><label>💡 類似例句（每行一句）</label><textarea id="pex" style="min-height:70px"></textarea></div>
+          <button class="save-btn" onclick="saveEntry('ai')">✓ 儲存到複習本</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手動輸入 -->
+    <div class="add-section" id="tab-manual">
+      <div class="acard">
+        <h2>手動新增錯誤</h2>
+        <p class="sub">直接填寫錯誤句子和相關資訊，不需要 API Key。</p>
+        <div class="manual-form">
+          <div class="pv-f"><label>❌ 錯誤句子 *</label><input type="text" id="mw" placeholder="I am agree with you."></div>
+          <div class="pv-f"><label>✅ 正確句子 *</label><input type="text" id="mc" placeholder="I agree with you."></div>
+          <div class="pv-f"><label>📝 中文解釋（選填）</label><textarea id="me" placeholder="agree 本身是動詞，不需要加 am。"></textarea></div>
+          <div class="pv-f"><label>📊 難度等級</label>
+            <select id="ml"><option>初級</option><option>中級</option><option>高級</option></select>
+          </div>
+          <div class="pv-f"><label>💡 類似例句（選填，每行一句）</label><textarea id="mex" style="min-height:70px" placeholder="I agree with her decision.&#10;We all agree on the plan."></textarea></div>
+          <button class="save-btn" onclick="saveEntry('manual')">✓ 儲存到複習本</button>
+        </div>
       </div>
     </div>
   </div>
@@ -234,6 +272,15 @@ function initAdd(){
     document.getElementById('kst').style.display='block';
     document.getElementById('ksetup').style.borderColor='#6bbb8a';
   }
+}
+
+function switchAddTab(btn,name){
+  var tabs=document.querySelectorAll('.add-tab');
+  var secs=document.querySelectorAll('.add-section');
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('active');
+  for(var i=0;i<secs.length;i++) secs[i].classList.remove('active');
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
 }
 
 function renderStats(){
@@ -509,18 +556,30 @@ async function doparse(){
   }
 }
 
-function saveEntry(){
-  var wrong=(document.getElementById('pw').value||'').trim();
-  var correct=(document.getElementById('pc').value||'').trim();
+function saveEntry(mode){
+  var wrong,correct,explanation,level,examplesRaw;
+  if(mode==='manual'){
+    wrong=(document.getElementById('mw').value||'').trim();
+    correct=(document.getElementById('mc').value||'').trim();
+    explanation=(document.getElementById('me').value||'').trim();
+    level=document.getElementById('ml').value||'初級';
+    examplesRaw=document.getElementById('mex').value||'';
+  } else {
+    wrong=(document.getElementById('pw').value||'').trim();
+    correct=(document.getElementById('pc').value||'').trim();
+    explanation=(document.getElementById('pe').value||'').trim();
+    level=document.getElementById('pl').value||'初級';
+    examplesRaw=document.getElementById('pex').value||'';
+  }
   if(!wrong||!correct){toast('錯誤句子和正確句子不能為空');return}
-  var examples=(document.getElementById('pex').value||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  var examples=examplesRaw.split('\n').map(function(s){return s.trim()}).filter(Boolean);
   var d=getDB();
   var t=today();
   d.push({
     id:Date.now(),
     wrong:wrong,correct:correct,
-    explanation:(document.getElementById('pe').value||'').trim(),
-    level:document.getElementById('pl').value||'初級',
+    explanation:explanation,
+    level:level,
     examples:examples,
     createdAt:t,
     nextReview:addDays(t,SR[0]),
@@ -528,8 +587,16 @@ function saveEntry(){
     mastered:false
   });
   setDB(d);
-  document.getElementById('paste-in').value='';
-  document.getElementById('preview').style.display='none';
+  if(mode==='manual'){
+    document.getElementById('mw').value='';
+    document.getElementById('mc').value='';
+    document.getElementById('me').value='';
+    document.getElementById('ml').value='初級';
+    document.getElementById('mex').value='';
+  } else {
+    document.getElementById('paste-in').value='';
+    document.getElementById('preview').style.display='none';
+  }
   toast('✅ 已儲存！明天開始複習');
   renderStats();
 }
