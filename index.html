@@ -7,757 +7,537 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f7f5f0;
-    --surface: #ffffff;
-    --surface2: #f0ede6;
-    --border: #e2ddd6;
-    --border2: #cdc8be;
-    --text: #1a1916;
-    --text2: #6b6760;
-    --text3: #a09c96;
-    --red: #c0392b;
-    --red-bg: #fdf0ee;
-    --green: #1a7a4a;
-    --green-bg: #edf7f1;
-    --amber: #92600a;
-    --amber-bg: #fef7e8;
-    --blue: #1a4f8a;
-    --blue-bg: #eaf1fb;
-    --purple: #5b3fa8;
-    --purple-bg: #f0ecfb;
-    --radius: 10px;
-    --radius-sm: 6px;
-    --font: 'Noto Sans TC', sans-serif;
-    --mono: 'DM Mono', monospace;
-    --serif: 'DM Serif Display', serif;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: var(--font);
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
-
-  /* ── HEADER ── */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 1.5rem;
-    position: sticky; top: 0; z-index: 100;
-  }
-  .header-inner {
-    max-width: 720px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 56px;
-  }
-  .logo { font-family: var(--serif); font-size: 20px; color: var(--text); }
-  .logo span { color: var(--red); }
-
-  /* ── NAV ── */
-  nav { display: flex; gap: 4px; }
-  nav button {
-    padding: 8px 14px; border: none; background: transparent;
-    color: var(--text2); font-size: 13px; font-family: var(--font);
-    cursor: pointer; border-radius: var(--radius-sm);
-    transition: all 0.15s; font-weight: 500;
-  }
-  nav button:hover { background: var(--surface2); color: var(--text); }
-  nav button.active { background: var(--text); color: var(--surface); }
-
-  /* ── LAYOUT ── */
-  main { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
-  .page { display: none; }
-  .page.active { display: block; }
-
-  /* ── STATS BAR ── */
-  .stats-bar {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 10px; margin-bottom: 2rem;
-  }
-  .stat {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 14px 12px; text-align: center;
-  }
-  .stat-num { font-size: 26px; font-family: var(--serif); color: var(--text); }
-  .stat-label { font-size: 11px; color: var(--text3); margin-top: 4px; font-weight: 500; letter-spacing: 0.03em; }
-
-  /* ── FILTER BAR ── */
-  .filter-bar { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
-  .filter-btn {
-    padding: 6px 14px; border: 1px solid var(--border);
-    background: var(--surface); border-radius: 99px;
-    font-size: 12px; font-weight: 500; cursor: pointer;
-    color: var(--text2); transition: all 0.15s; font-family: var(--font);
-  }
-  .filter-btn:hover { border-color: var(--border2); color: var(--text); }
-  .filter-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); }
-
-  /* ── REVIEW CARD ── */
-  .review-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); margin-bottom: 14px; overflow: hidden;
-  }
-  .card-header { padding: 16px 20px 0; }
-  .card-body { padding: 0 20px 20px; }
-
-  .badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11px; font-weight: 600; padding: 3px 10px;
-    border-radius: 99px; margin-bottom: 12px; margin-right: 6px;
-    letter-spacing: 0.03em; text-transform: uppercase;
-  }
-  .badge-beginner { background: var(--blue-bg); color: var(--blue); }
-  .badge-intermediate { background: var(--amber-bg); color: var(--amber); }
-  .badge-advanced { background: var(--purple-bg); color: var(--purple); }
-  .badge-review { background: var(--amber-bg); color: var(--amber); }
-  .badge-mastered { background: var(--green-bg); color: var(--green); }
-
-  .sentence-wrong {
-    background: var(--red-bg); border-left: 3px solid var(--red);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    padding: 12px 16px; margin-bottom: 12px;
-    font-family: var(--mono); font-size: 15px; color: var(--red);
-    line-height: 1.5;
-  }
-  .sentence-wrong::before { content: '❌ '; }
-
-  .sentence-correct {
-    background: var(--green-bg); border-left: 3px solid var(--green);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    padding: 12px 16px; margin-bottom: 12px;
-    font-family: var(--mono); font-size: 15px; color: var(--green);
-    line-height: 1.5; display: none;
-  }
-  .sentence-correct::before { content: '✅ '; }
-
-  .explanation {
-    background: var(--surface2); border-radius: var(--radius-sm);
-    padding: 12px 16px; margin-bottom: 12px; display: none;
-  }
-  .explanation-label {
-    font-size: 11px; font-weight: 600; color: var(--text3);
-    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px;
-  }
-  .explanation p { font-size: 14px; color: var(--text2); line-height: 1.7; }
-
-  .examples { display: none; margin-bottom: 12px; }
-  .examples-label {
-    font-size: 11px; font-weight: 600; color: var(--text3);
-    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px;
-  }
-  .example-item {
-    padding: 8px 12px; border-radius: var(--radius-sm);
-    background: var(--blue-bg); margin-bottom: 6px;
-    font-size: 13px; color: var(--blue); font-family: var(--mono);
-    line-height: 1.5;
-  }
-
-  .card-actions { display: flex; gap: 8px; align-items: center; }
-  .btn-reveal {
-    padding: 9px 18px; background: var(--text); color: var(--surface);
-    border: none; border-radius: var(--radius-sm); font-size: 13px;
-    font-weight: 500; cursor: pointer; font-family: var(--font);
-    transition: opacity 0.15s;
-  }
-  .btn-reveal:hover { opacity: 0.85; }
-  .btn-done {
-    padding: 9px 18px; background: var(--green-bg); color: var(--green);
-    border: 1px solid var(--green); border-radius: var(--radius-sm);
-    font-size: 13px; font-weight: 500; cursor: pointer; font-family: var(--font);
-    transition: opacity 0.15s; display: none;
-  }
-  .btn-done:hover { opacity: 0.8; }
-  .sr-stage { font-size: 12px; color: var(--text3); margin-left: auto; }
-
-  /* ── EMPTY / DONE ── */
-  .empty-state {
-    text-align: center; padding: 4rem 1rem; color: var(--text3);
-  }
-  .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
-  .empty-state p { font-size: 15px; color: var(--text2); margin-bottom: 8px; }
-  .empty-state small { font-size: 13px; }
-
-  /* ── ADD PAGE ── */
-  .add-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.5rem;
-  }
-  .add-card h2 { font-family: var(--serif); font-size: 18px; margin-bottom: 6px; }
-  .add-card .subtitle { font-size: 13px; color: var(--text2); margin-bottom: 1.5rem; line-height: 1.6; }
-
-  .paste-area {
-    width: 100%; min-height: 160px;
-    border: 1.5px dashed var(--border2); border-radius: var(--radius);
-    padding: 14px; font-size: 13px; color: var(--text);
-    font-family: var(--mono); background: var(--surface2);
-    resize: vertical; outline: none; transition: border-color 0.15s;
-    line-height: 1.7;
-  }
-  .paste-area:focus { border-color: var(--text); border-style: solid; }
-
-  .parse-btn {
-    width: 100%; margin-top: 12px;
-    padding: 12px; background: var(--text); color: var(--surface);
-    border: none; border-radius: var(--radius-sm); font-size: 14px;
-    font-weight: 600; font-family: var(--font); cursor: pointer;
-    transition: opacity 0.15s; letter-spacing: 0.02em;
-  }
-  .parse-btn:hover:not(:disabled) { opacity: 0.85; }
-  .parse-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  .divider {
-    display: flex; align-items: center; gap: 12px;
-    margin: 1.5rem 0; color: var(--text3); font-size: 12px;
-  }
-  .divider::before, .divider::after {
-    content: ''; flex: 1; height: 1px; background: var(--border);
-  }
-
-  /* Preview card */
-  .preview {
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 1.25rem; background: var(--surface2); display: none;
-  }
-  .preview-title { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
-  .preview-field { margin-bottom: 10px; }
-  .preview-field label { font-size: 11px; color: var(--text3); display: block; margin-bottom: 4px; }
-  .preview-field input, .preview-field textarea, .preview-field select {
-    width: 100%; padding: 9px 12px;
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    background: var(--surface); color: var(--text); font-size: 13px;
-    font-family: var(--mono); outline: none; resize: vertical;
-    line-height: 1.5;
-  }
-  .preview-field select { font-family: var(--font); }
-  .preview-field textarea { min-height: 60px; }
-  .preview-field input:focus, .preview-field textarea:focus { border-color: var(--text); }
-  .examples-input { min-height: 80px; }
-
-  .save-btn {
-    width: 100%; margin-top: 14px;
-    padding: 12px; background: var(--green); color: #fff;
-    border: none; border-radius: var(--radius-sm); font-size: 14px;
-    font-weight: 600; font-family: var(--font); cursor: pointer;
-    transition: opacity 0.15s;
-  }
-  .save-btn:hover { opacity: 0.85; }
-
-  .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    background: var(--text); color: var(--surface); padding: 12px 20px;
-    border-radius: var(--radius); font-size: 14px; font-weight: 500;
-    opacity: 0; pointer-events: none; transition: opacity 0.3s;
-    z-index: 999; white-space: nowrap;
-  }
-  .toast.show { opacity: 1; }
-
-  /* Loading dots */
-  .loading {
-    display: none; align-items: center; gap: 8px;
-    color: var(--text2); font-size: 13px; margin-top: 12px;
-  }
-  .loading.show { display: flex; }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text2); animation: bounce 1.2s infinite; }
-  .dot:nth-child(2) { animation-delay: 0.2s; }
-  .dot:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes bounce { 0%,80%,100%{transform:scale(0.7);opacity:0.4} 40%{transform:scale(1);opacity:1} }
-
-  /* ── ALL PAGE ── */
-  .all-filter { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
-  .list-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 14px 18px;
-    margin-bottom: 10px; display: flex; gap: 14px; align-items: flex-start;
-  }
-  .list-card-body { flex: 1; min-width: 0; }
-  .list-wrong { font-family: var(--mono); font-size: 13px; color: var(--red); margin-bottom: 4px; }
-  .list-correct { font-family: var(--mono); font-size: 13px; color: var(--green); margin-bottom: 6px; }
-  .list-meta { font-size: 11px; color: var(--text3); }
-  .del-btn {
-    background: none; border: none; cursor: pointer;
-    color: var(--text3); padding: 4px; border-radius: 4px;
-    transition: color 0.15s; font-size: 18px; flex-shrink: 0;
-  }
-  .del-btn:hover { color: var(--red); }
-
-  .api-notice {
-    background: var(--amber-bg); border: 1px solid #e8c97a;
-    border-radius: var(--radius-sm); padding: 12px 14px;
-    font-size: 13px; color: var(--amber); line-height: 1.6; margin-bottom: 1.5rem;
-    display: none;
-  }
-  .api-notice a { color: var(--amber); }
-
-  /* KEY SETUP */
-  .key-setup {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem;
-  }
-  .key-setup h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
-  .key-setup p { font-size: 13px; color: var(--text2); margin-bottom: 12px; line-height: 1.6; }
-  .key-row { display: flex; gap: 8px; }
-  .key-row input {
-    flex: 1; padding: 9px 12px;
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    font-size: 13px; font-family: var(--mono); outline: none;
-  }
-  .key-row input:focus { border-color: var(--text); }
-  .key-save {
-    padding: 9px 16px; background: var(--text); color: var(--surface);
-    border: none; border-radius: var(--radius-sm); font-size: 13px;
-    font-weight: 500; cursor: pointer; font-family: var(--font);
-    white-space: nowrap;
-  }
-  .key-status { font-size: 12px; color: var(--green); margin-top: 6px; display: none; }
-
-  @media (max-width: 600px) {
-    .stats-bar { grid-template-columns: repeat(2, 1fr); }
-    .header-inner { height: auto; padding: 12px 0; flex-direction: column; gap: 10px; }
-    nav button { padding: 7px 10px; font-size: 12px; }
-  }
+:root {
+  --bg:#f7f5f0;--surface:#fff;--surface2:#f0ede6;--border:#e2ddd6;--border2:#cdc8be;
+  --text:#1a1916;--text2:#6b6760;--text3:#a09c96;
+  --red:#c0392b;--red-bg:#fdf0ee;--green:#1a7a4a;--green-bg:#edf7f1;
+  --amber:#92600a;--amber-bg:#fef7e8;--blue:#1a4f8a;--blue-bg:#eaf1fb;
+  --purple:#5b3fa8;--purple-bg:#f0ecfb;
+  --r:10px;--rs:6px;--font:'Noto Sans TC',sans-serif;--mono:'DM Mono',monospace;--serif:'DM Serif Display',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:100}
+.hi{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-family:var(--serif);font-size:20px;color:var(--text)}
+.logo span{color:var(--red)}
+nav{display:flex;gap:4px}
+nav button{padding:8px 14px;border:none;background:transparent;color:var(--text2);font-size:13px;font-family:var(--font);cursor:pointer;border-radius:var(--rs);transition:all .15s;font-weight:500}
+nav button:hover{background:var(--surface2);color:var(--text)}
+nav button.active{background:var(--text);color:var(--surface)}
+main{max-width:720px;margin:0 auto;padding:2rem 1.5rem}
+.page{display:none}.page.active{display:block}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:2rem}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 12px;text-align:center}
+.stat-num{font-size:26px;font-family:var(--serif);color:var(--text)}
+.stat-label{font-size:11px;color:var(--text3);margin-top:4px;font-weight:500;letter-spacing:.03em}
+.filter-bar{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.fbtn{padding:6px 14px;border:1px solid var(--border);background:var(--surface);border-radius:99px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text2);transition:all .15s;font-family:var(--font)}
+.fbtn:hover{border-color:var(--border2);color:var(--text)}
+.fbtn.active{background:var(--text);color:var(--surface);border-color:var(--text)}
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:14px;overflow:hidden;transition:opacity .3s}
+.rcard-head{padding:16px 20px 0}
+.rcard-body{padding:12px 20px 20px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:10px;margin-right:6px;letter-spacing:.03em;text-transform:uppercase}
+.b-beg{background:var(--blue-bg);color:var(--blue)}
+.b-int{background:var(--amber-bg);color:var(--amber)}
+.b-adv{background:var(--purple-bg);color:var(--purple)}
+.b-rev{background:var(--amber-bg);color:var(--amber)}
+.b-ok{background:var(--green-bg);color:var(--green)}
+.sent{border-radius:0 var(--rs) var(--rs) 0;padding:12px 16px;margin-bottom:12px;font-family:var(--mono);font-size:15px;line-height:1.5}
+.sent-w{background:var(--red-bg);border-left:3px solid var(--red);color:var(--red)}
+.sent-c{background:var(--green-bg);border-left:3px solid var(--green);color:var(--green);display:none}
+.expl{background:var(--surface2);border-radius:var(--rs);padding:12px 16px;margin-bottom:12px;display:none}
+.expl-lbl{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.expl p{font-size:14px;color:var(--text2);line-height:1.7}
+.exs{display:none;margin-bottom:12px}
+.exs-lbl{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.ex-item{padding:8px 12px;border-radius:var(--rs);background:var(--blue-bg);margin-bottom:6px;font-size:13px;color:var(--blue);font-family:var(--mono);line-height:1.5}
+.card-acts{display:flex;gap:8px;align-items:center;margin-top:4px}
+.btn-rv{padding:9px 18px;background:var(--text);color:var(--surface);border:none;border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:opacity .15s}
+.btn-rv:hover{opacity:.85}
+.btn-dn{padding:9px 18px;background:var(--green-bg);color:var(--green);border:1px solid var(--green);border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);display:none}
+.sr-st{font-size:12px;color:var(--text3);margin-left:auto}
+.empty{text-align:center;padding:4rem 1rem;color:var(--text3)}
+.empty .ico{font-size:40px;margin-bottom:12px}
+.empty p{font-size:15px;color:var(--text2);margin-bottom:8px}
+.acard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem}
+.acard h2{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+.acard .sub{font-size:13px;color:var(--text2);margin-bottom:1.5rem;line-height:1.6}
+.paste{width:100%;min-height:160px;border:1.5px dashed var(--border2);border-radius:var(--r);padding:14px;font-size:13px;color:var(--text);font-family:var(--mono);background:var(--surface2);resize:vertical;outline:none;transition:border-color .15s;line-height:1.7}
+.paste:focus{border-color:var(--text);border-style:solid}
+.parse-btn{width:100%;margin-top:12px;padding:12px;background:var(--text);color:var(--surface);border:none;border-radius:var(--rs);font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;transition:opacity .15s}
+.parse-btn:hover:not(:disabled){opacity:.85}
+.parse-btn:disabled{opacity:.45;cursor:not-allowed}
+.divider{display:flex;align-items:center;gap:12px;margin:1.5rem 0;color:var(--text3);font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.preview{border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;background:var(--surface2);display:none}
+.pv-title{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.pv-f{margin-bottom:10px}
+.pv-f label{font-size:11px;color:var(--text3);display:block;margin-bottom:4px}
+.pv-f input,.pv-f textarea,.pv-f select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface);color:var(--text);font-size:13px;font-family:var(--mono);outline:none;resize:vertical;line-height:1.5}
+.pv-f select{font-family:var(--font)}
+.pv-f textarea{min-height:60px}
+.pv-f input:focus,.pv-f textarea:focus{border-color:var(--text)}
+.save-btn{width:100%;margin-top:14px;padding:12px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;transition:opacity .15s}
+.save-btn:hover{opacity:.85}
+.loading{display:none;align-items:center;gap:8px;color:var(--text2);font-size:13px;margin-top:12px}
+.loading.show{display:flex}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--text2);animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:scale(.7);opacity:.4}40%{transform:scale(1);opacity:1}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:12px 20px;border-radius:var(--r);font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+.ksetup{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1.5rem}
+.ksetup h3{font-size:14px;font-weight:600;margin-bottom:8px}
+.ksetup p{font-size:13px;color:var(--text2);margin-bottom:12px;line-height:1.6}
+.krow{display:flex;gap:8px}
+.krow input{flex:1;padding:9px 12px;border:1px solid var(--border);border-radius:var(--rs);font-size:13px;font-family:var(--mono);outline:none;background:var(--surface);color:var(--text)}
+.krow input:focus{border-color:var(--text)}
+.ksave{padding:9px 16px;background:var(--text);color:var(--surface);border:none;border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.kst{font-size:12px;color:var(--green);margin-top:6px;display:none}
+.lcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start}
+.lbody{flex:1;min-width:0}
+.lw{font-family:var(--mono);font-size:13px;color:var(--red);margin-bottom:4px}
+.lc{font-family:var(--mono);font-size:13px;color:var(--green);margin-bottom:6px}
+.lm{font-size:11px;color:var(--text3)}
+.del{background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;border-radius:4px;transition:color .15s;font-size:18px;flex-shrink:0}
+.del:hover{color:var(--red)}
+@media(max-width:600px){
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .hi{height:auto;padding:12px 0;flex-direction:column;gap:10px}
+  nav button{padding:7px 10px;font-size:12px}
+}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="header-inner">
+  <div class="hi">
     <div class="logo">英文錯誤<span>複習本</span></div>
     <nav>
-      <button class="active" onclick="switchPage('review')">📖 今日複習</button>
-      <button onclick="switchPage('add')">➕ 新增</button>
-      <button onclick="switchPage('all')">📚 全部筆記</button>
+      <button class="active" onclick="goPage('review')">📖 今日複習</button>
+      <button onclick="goPage('add')">➕ 新增</button>
+      <button onclick="goPage('all')">📚 全部筆記</button>
     </nav>
   </div>
 </header>
-
 <main>
-  <!-- ═══ REVIEW PAGE ═══ -->
   <div id="page-review" class="page active">
     <div class="stats-bar">
-      <div class="stat">
-        <div class="stat-num" id="stat-today">0</div>
-        <div class="stat-label">今日待複習</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" id="stat-total">0</div>
-        <div class="stat-label">筆記總數</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" id="stat-mastered">0</div>
-        <div class="stat-label">已熟練</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" id="stat-streak">0</div>
-        <div class="stat-label">連續天數</div>
-      </div>
+      <div class="stat"><div class="stat-num" id="s-today">0</div><div class="stat-label">今日待複習</div></div>
+      <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-label">筆記總數</div></div>
+      <div class="stat"><div class="stat-num" id="s-master">0</div><div class="stat-label">已熟練</div></div>
+      <div class="stat"><div class="stat-num" id="s-streak">0</div><div class="stat-label">連續天數</div></div>
     </div>
-
     <div class="filter-bar">
-      <button class="filter-btn active" data-level="all" onclick="setFilter(this,'all')">全部</button>
-      <button class="filter-btn" data-level="初級" onclick="setFilter(this,'初級')">🟢 初級</button>
-      <button class="filter-btn" data-level="中級" onclick="setFilter(this,'中級')">🟡 中級</button>
-      <button class="filter-btn" data-level="高級" onclick="setFilter(this,'高級')">🔴 高級</button>
+      <button class="fbtn active" onclick="setRF(this,'all')">全部</button>
+      <button class="fbtn" onclick="setRF(this,'初級')">🟢 初級</button>
+      <button class="fbtn" onclick="setRF(this,'中級')">🟡 中級</button>
+      <button class="fbtn" onclick="setRF(this,'高級')">🔴 高級</button>
     </div>
-
-    <div id="review-cards"></div>
+    <div id="rv-list"></div>
   </div>
 
-  <!-- ═══ ADD PAGE ═══ -->
   <div id="page-add" class="page">
-    <div class="key-setup" id="key-setup">
+    <div class="ksetup" id="ksetup">
       <h3>🔑 設定 Claude API Key</h3>
       <p>用來自動解析你貼上的學習軟體輸出。Key 只存在你的瀏覽器，不會上傳。<br>
-      前往 <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> 取得免費 API Key。</p>
-      <div class="key-row">
-        <input type="password" id="api-key-input" placeholder="sk-ant-...">
-        <button class="key-save" onclick="saveKey()">儲存</button>
+      前往 <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> 取得 API Key。</p>
+      <div class="krow">
+        <input type="password" id="ki" placeholder="sk-ant-...">
+        <button class="ksave" onclick="saveKey()">儲存</button>
       </div>
-      <div class="key-status" id="key-status">✓ API Key 已儲存</div>
+      <div class="kst" id="kst">✓ API Key 已儲存</div>
     </div>
-
-    <div class="add-card">
+    <div class="acard">
       <h2>貼上學習軟體的分析結果</h2>
-      <p class="subtitle">把你的英文學習軟體給的錯誤分析貼上來，AI 會自動提取所有資訊，不需要手動填寫。</p>
-
-      <textarea class="paste-area" id="paste-input"
-        placeholder="例如貼上：
-1. 找出所有文法錯誤：I am agree with you.
-2. 提供自然的母語者版本：I agree with you.
-3. 用中文解釋錯誤原因：agree 本身是動詞，不需要 am...
-4. 告訴我是初級、中級還是高級錯誤：初級
-5. 給我 2 個類似例句：..."></textarea>
-
+      <p class="sub">把英文學習軟體給的錯誤分析貼上來，AI 會自動提取所有資訊。</p>
+      <textarea class="paste" id="paste-in" placeholder="貼上包含錯誤句、正確句、解釋、難度、例句的分析文字..."></textarea>
       <div class="loading" id="loading">
         <div class="dot"></div><div class="dot"></div><div class="dot"></div>
         <span>AI 正在解析中...</span>
       </div>
-
-      <button class="parse-btn" id="parse-btn" onclick="parseWithAI()">✨ AI 自動解析</button>
-
-      <div class="divider">解析完成後可在下方確認並編輯</div>
-
+      <button class="parse-btn" id="parse-btn" onclick="doparse()">✨ AI 自動解析</button>
+      <div class="divider">解析完成後在下方確認並儲存</div>
       <div class="preview" id="preview">
-        <div class="preview-title">✦ 解析結果 — 確認後儲存</div>
-        <div class="preview-field">
-          <label>❌ 錯誤句子</label>
-          <input type="text" id="p-wrong">
+        <div class="pv-title">✦ 解析結果 — 請確認後儲存</div>
+        <div class="pv-f"><label>❌ 錯誤句子</label><input type="text" id="pw"></div>
+        <div class="pv-f"><label>✅ 正確句子</label><input type="text" id="pc"></div>
+        <div class="pv-f"><label>📝 中文解釋</label><textarea id="pe"></textarea></div>
+        <div class="pv-f"><label>📊 難度等級</label>
+          <select id="pl"><option>初級</option><option>中級</option><option>高級</option></select>
         </div>
-        <div class="preview-field">
-          <label>✅ 正確句子</label>
-          <input type="text" id="p-correct">
-        </div>
-        <div class="preview-field">
-          <label>📝 中文解釋</label>
-          <textarea id="p-explanation"></textarea>
-        </div>
-        <div class="preview-field">
-          <label>📊 難度等級</label>
-          <select id="p-level">
-            <option>初級</option>
-            <option>中級</option>
-            <option>高級</option>
-          </select>
-        </div>
-        <div class="preview-field">
-          <label>💡 類似例句（每行一句）</label>
-          <textarea id="p-examples" class="examples-input"></textarea>
-        </div>
+        <div class="pv-f"><label>💡 類似例句（每行一句）</label><textarea id="pex" style="min-height:70px"></textarea></div>
         <button class="save-btn" onclick="saveEntry()">✓ 儲存到複習本</button>
       </div>
     </div>
   </div>
 
-  <!-- ═══ ALL PAGE ═══ -->
   <div id="page-all" class="page">
-    <div class="all-filter">
-      <button class="filter-btn active" onclick="setAllFilter(this,'all')">全部</button>
-      <button class="filter-btn" onclick="setAllFilter(this,'初級')">🟢 初級</button>
-      <button class="filter-btn" onclick="setAllFilter(this,'中級')">🟡 中級</button>
-      <button class="filter-btn" onclick="setAllFilter(this,'高級')">🔴 高級</button>
-      <button class="filter-btn" onclick="setAllFilter(this,'mastered')">⭐ 已熟練</button>
+    <div class="filter-bar">
+      <button class="fbtn active" onclick="setAF(this,'all')">全部</button>
+      <button class="fbtn" onclick="setAF(this,'初級')">🟢 初級</button>
+      <button class="fbtn" onclick="setAF(this,'中級')">🟡 中級</button>
+      <button class="fbtn" onclick="setAF(this,'高級')">🔴 高級</button>
+      <button class="fbtn" onclick="setAF(this,'mastered')">⭐ 已熟練</button>
     </div>
-    <div id="all-cards"></div>
+    <div id="al-list"></div>
   </div>
 </main>
-
 <div class="toast" id="toast"></div>
 
 <script>
-/* ── DATA ── */
-const SR_DAYS = [1, 3, 7, 14, 30];
-const STAGE_LABELS = ['第1次', '第3天', '第7天', '第14天', '第30天', '已熟練'];
+var SR=[1,3,7,14,30];
+var STAGES=['第1次','第3天','第7天','第14天','第30天'];
+var rf='all', af='all';
 
-function db() { try { return JSON.parse(localStorage.getItem('en_nb') || '[]'); } catch { return []; } }
-function save(d) { localStorage.setItem('en_nb', JSON.stringify(d)); }
-function today() { return new Date().toISOString().split('T')[0]; }
-function addDays(s, n) { const d = new Date(s); d.setDate(d.getDate()+n); return d.toISOString().split('T')[0]; }
+function getDB(){try{return JSON.parse(localStorage.getItem('en_nb')||'[]')}catch(e){return[]}}
+function setDB(d){try{localStorage.setItem('en_nb',JSON.stringify(d))}catch(e){}}
+function getKey(){try{return localStorage.getItem('ak')||''}catch(e){return''}}
+function today(){return new Date().toISOString().split('T')[0]}
+function addDays(s,n){var d=new Date(s);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0]}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
-function getKey() { return localStorage.getItem('anthropic_key') || ''; }
-function saveKey() {
-  const k = document.getElementById('api-key-input').value.trim();
-  if (!k) return;
-  localStorage.setItem('anthropic_key', k);
-  document.getElementById('key-status').style.display = 'block';
-  document.getElementById('key-setup').style.borderColor = '#6bbb8a';
-  showToast('✓ API Key 已儲存');
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(function(){t.classList.remove('show')},2800);
 }
 
-/* ── STREAK ── */
-function updateStreak() {
-  const t = today();
-  const last = localStorage.getItem('last_review_day');
-  let streak = parseInt(localStorage.getItem('streak') || '0');
-  if (last === t) return streak;
-  const yesterday = addDays(t, -1);
-  if (last === yesterday) { streak++; }
-  else if (last !== t) { streak = 1; }
-  localStorage.setItem('streak', streak);
-  localStorage.setItem('last_review_day', t);
-  return streak;
+function saveKey(){
+  var k=(document.getElementById('ki').value||'').trim();
+  if(!k)return;
+  try{localStorage.setItem('ak',k)}catch(e){}
+  document.getElementById('kst').style.display='block';
+  document.getElementById('ksetup').style.borderColor='#6bbb8a';
+  toast('✓ API Key 已儲存');
 }
 
-/* ── PAGES ── */
-let reviewFilter = 'all';
-let allFilter = 'all';
-
-function switchPage(name) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+function goPage(name){
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+  var btns=document.querySelectorAll('nav button');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
   document.getElementById('page-'+name).classList.add('active');
-  const idx = {review:0,add:1,all:2}[name];
-  document.querySelectorAll('nav button')[idx].classList.add('active');
-  if (name==='review') renderReview();
-  if (name==='all') renderAll();
-  if (name==='add') initAdd();
+  var idx={review:0,add:1,all:2}[name];
+  btns[idx].classList.add('active');
+  if(name==='review') renderReview();
+  if(name==='all') renderAll();
+  if(name==='add') initAdd();
 }
 
-function initAdd() {
-  const k = getKey();
-  if (k) {
-    document.getElementById('api-key-input').value = k;
-    document.getElementById('key-status').style.display = 'block';
-    document.getElementById('key-setup').style.borderColor = '#6bbb8a';
+function initAdd(){
+  var k=getKey();
+  if(k){
+    document.getElementById('ki').value=k;
+    document.getElementById('kst').style.display='block';
+    document.getElementById('ksetup').style.borderColor='#6bbb8a';
   }
 }
 
-/* ── STATS ── */
-function renderStats() {
-  const d = db(); const t = today();
-  document.getElementById('stat-today').textContent = d.filter(x=>!x.mastered&&x.nextReview<=t).length;
-  document.getElementById('stat-total').textContent = d.length;
-  document.getElementById('stat-mastered').textContent = d.filter(x=>x.mastered).length;
-  document.getElementById('stat-streak').textContent = parseInt(localStorage.getItem('streak')||'0');
+function renderStats(){
+  var d=getDB(), t=today();
+  document.getElementById('s-today').textContent=d.filter(function(x){return !x.mastered&&x.nextReview<=t}).length;
+  document.getElementById('s-total').textContent=d.length;
+  document.getElementById('s-master').textContent=d.filter(function(x){return x.mastered}).length;
+  try{document.getElementById('s-streak').textContent=parseInt(localStorage.getItem('streak')||'0')}catch(e){}
 }
 
-/* ── FILTER ── */
-function setFilter(btn, level) {
-  document.querySelectorAll('#page-review .filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  reviewFilter = level;
-  renderReview();
+function setRF(btn,level){
+  var btns=document.querySelectorAll('#page-review .fbtn');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  btn.classList.add('active'); rf=level; renderReview();
 }
-function setAllFilter(btn, level) {
-  document.querySelectorAll('#page-all .filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  allFilter = level;
-  renderAll();
+function setAF(btn,level){
+  var btns=document.querySelectorAll('#page-all .fbtn');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  btn.classList.add('active'); af=level; renderAll();
 }
 
-/* ── LEVEL ── */
-function levelBadge(lv) {
-  const map = { '初級':'badge-beginner 🟢', '中級':'badge-intermediate 🟡', '高級':'badge-advanced 🔴' };
-  const [cls, icon] = (map[lv]||'badge-beginner 🟢').split(' ');
-  return `<span class="badge ${cls}">${icon} ${lv||'初級'}</span>`;
+function lvBadge(lv){
+  var map={初級:'b-beg 🟢',中級:'b-int 🟡',高級:'b-adv 🔴'};
+  var v=map[lv]||'b-beg 🟢'; var parts=v.split(' ');
+  return '<span class="badge '+parts[0]+'">'+parts[1]+' '+(lv||'初級')+'</span>';
 }
 
-/* ── RENDER REVIEW ── */
-function renderReview() {
+function renderReview(){
   renderStats();
-  const t = today();
-  let due = db().filter(x=>!x.mastered && x.nextReview<=t);
-  if (reviewFilter !== 'all') due = due.filter(x=>(x.level||'初級')===reviewFilter);
+  var t=today();
+  var all=getDB();
+  var due=all.filter(function(x){return !x.mastered&&x.nextReview<=t});
+  if(rf!=='all') due=due.filter(function(x){return (x.level||'初級')===rf});
+  var el=document.getElementById('rv-list');
+  // clear safely
+  while(el.firstChild) el.removeChild(el.firstChild);
 
-  const container = document.getElementById('review-cards');
-  if (due.length === 0) {
-    const all = db();
-    let msg = all.length === 0
-      ? `<div class="empty-state"><div class="icon">📓</div><p>還沒有任何筆記</p><small>去「新增」頁面加入你的第一個錯誤吧！</small></div>`
-      : `<div class="empty-state"><div class="icon">🎉</div><p>今天的複習全部完成了！</p><small>明天再來繼續</small></div>`;
-    container.innerHTML = msg;
+  if(due.length===0){
+    var div=document.createElement('div');
+    div.className='empty';
+    if(all.length===0){
+      div.innerHTML='<div class="ico">📓</div><p>還沒有任何筆記</p><small>去「新增」頁面加入你的第一個錯誤吧！</small>';
+    } else {
+      div.innerHTML='<div class="ico">🎉</div><p>今天的複習全部完成了！</p><small>明天再來繼續</small>';
+    }
+    el.appendChild(div);
     return;
   }
 
-  container.innerHTML = due.map(item => {
-    const stageLabel = STAGE_LABELS[item.reviewIndex] || '複習';
-    const examplesHtml = (item.examples||[]).map(e=>
-      `<div class="example-item">${esc(e)}</div>`).join('');
-    return `
-    <div class="review-card" id="card-${item.id}">
-      <div class="card-header">
-        ${levelBadge(item.level)}
-        <span class="badge badge-review">第${item.reviewIndex+1}次複習</span>
-      </div>
-      <div class="card-body">
-        <div class="sentence-wrong">${esc(item.wrong)}</div>
-        <div class="sentence-correct" id="correct-${item.id}">${esc(item.correct)}</div>
-        <div class="explanation" id="expl-${item.id}">
-          <div class="explanation-label">📝 錯誤原因</div>
-          <p>${esc(item.explanation||'')}</p>
-        </div>
-        ${item.examples&&item.examples.length ? `
-        <div class="examples" id="examples-${item.id}">
-          <div class="examples-label">💡 類似例句</div>
-          ${examplesHtml}
-        </div>` : ''}
-        <div class="card-actions">
-          <button class="btn-reveal" id="reveal-${item.id}" onclick="reveal(${item.id})">顯示答案</button>
-          <button class="btn-done" id="done-${item.id}" onclick="markDone(${item.id})">✓ 已記住，繼續</button>
-          <span class="sr-stage">${stageLabel}</span>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
+  due.forEach(function(item){
+    var card=document.createElement('div');
+    card.className='rcard';
+    card.id='card-'+item.id;
+
+    var head=document.createElement('div');
+    head.className='rcard-head';
+    head.innerHTML=lvBadge(item.level)+'<span class="badge b-rev">'+STAGES[item.reviewIndex]+'複習</span>';
+    card.appendChild(head);
+
+    var body=document.createElement('div');
+    body.className='rcard-body';
+
+    var sw=document.createElement('div');
+    sw.className='sent sent-w';
+    sw.textContent='❌ '+item.wrong;
+    body.appendChild(sw);
+
+    var sc=document.createElement('div');
+    sc.className='sent sent-c';
+    sc.id='sc-'+item.id;
+    sc.textContent='✅ '+item.correct;
+    body.appendChild(sc);
+
+    if(item.explanation){
+      var ex=document.createElement('div');
+      ex.className='expl';
+      ex.id='ex-'+item.id;
+      var elbl=document.createElement('div');
+      elbl.className='expl-lbl';
+      elbl.textContent='📝 錯誤原因';
+      var ep=document.createElement('p');
+      ep.textContent=item.explanation;
+      ex.appendChild(elbl);ex.appendChild(ep);
+      body.appendChild(ex);
+    }
+
+    if(item.examples&&item.examples.length){
+      var exs=document.createElement('div');
+      exs.className='exs';
+      exs.id='exs-'+item.id;
+      var elbl2=document.createElement('div');
+      elbl2.className='exs-lbl';
+      elbl2.textContent='💡 類似例句';
+      exs.appendChild(elbl2);
+      item.examples.forEach(function(e){
+        var ei=document.createElement('div');
+        ei.className='ex-item';
+        ei.textContent=e;
+        exs.appendChild(ei);
+      });
+      body.appendChild(exs);
+    }
+
+    var acts=document.createElement('div');
+    acts.className='card-acts';
+
+    var brv=document.createElement('button');
+    brv.className='btn-rv';
+    brv.id='brv-'+item.id;
+    brv.textContent='顯示答案';
+    (function(id){
+      brv.onclick=function(){reveal(id)};
+    })(item.id);
+    acts.appendChild(brv);
+
+    var bdn=document.createElement('button');
+    bdn.className='btn-dn';
+    bdn.id='bdn-'+item.id;
+    bdn.textContent='✓ 已記住，繼續';
+    (function(id){
+      bdn.onclick=function(){markDone(id)};
+    })(item.id);
+    acts.appendChild(bdn);
+
+    var sst=document.createElement('span');
+    sst.className='sr-st';
+    sst.textContent=STAGES[item.reviewIndex]||'';
+    acts.appendChild(sst);
+
+    body.appendChild(acts);
+    card.appendChild(body);
+    el.appendChild(card);
+  });
 }
 
-function reveal(id) {
-  document.getElementById('correct-'+id).style.display = 'block';
-  document.getElementById('expl-'+id).style.display = 'block';
-  const ex = document.getElementById('examples-'+id);
-  if (ex) ex.style.display = 'block';
-  document.getElementById('reveal-'+id).style.display = 'none';
-  document.getElementById('done-'+id).style.display = 'inline-block';
-  updateStreak();
+function reveal(id){
+  var sc=document.getElementById('sc-'+id);
+  var ex=document.getElementById('ex-'+id);
+  var exs=document.getElementById('exs-'+id);
+  var brv=document.getElementById('brv-'+id);
+  var bdn=document.getElementById('bdn-'+id);
+  if(sc) sc.style.display='block';
+  if(ex) ex.style.display='block';
+  if(exs) exs.style.display='block';
+  if(brv) brv.style.display='none';
+  if(bdn) bdn.style.display='inline-block';
+  try{
+    var t=today();
+    var last=localStorage.getItem('lrd');
+    var streak=parseInt(localStorage.getItem('streak')||'0');
+    if(last!==t){
+      var y=addDays(t,-1);
+      streak=(last===y)?streak+1:1;
+      localStorage.setItem('streak',streak);
+      localStorage.setItem('lrd',t);
+      document.getElementById('s-streak').textContent=streak;
+    }
+  }catch(e){}
 }
 
-function markDone(id) {
-  const d = db();
-  const item = d.find(x=>x.id===id);
-  if (!item) return;
-  const nextIdx = item.reviewIndex + 1;
-  if (nextIdx >= SR_DAYS.length) {
-    item.mastered = true; item.nextReview = null;
-  } else {
-    item.reviewIndex = nextIdx;
-    item.nextReview = addDays(today(), SR_DAYS[nextIdx]);
+function markDone(id){
+  var d=getDB();
+  var item=null;
+  for(var i=0;i<d.length;i++) if(d[i].id===id){item=d[i];break}
+  if(!item) return;
+  var ni=item.reviewIndex+1;
+  if(ni>=SR.length){item.mastered=true;item.nextReview=null}
+  else{item.reviewIndex=ni;item.nextReview=addDays(today(),SR[ni])}
+  setDB(d);
+  var card=document.getElementById('card-'+id);
+  if(card){card.style.opacity='0.3';card.style.pointerEvents='none'}
+  setTimeout(function(){renderReview()},350);
+}
+
+function renderAll(){
+  var d=getDB();
+  if(af==='mastered') d=d.filter(function(x){return x.mastered});
+  else if(af!=='all') d=d.filter(function(x){return (x.level||'初級')===af});
+  d=d.slice().sort(function(a,b){return b.id-a.id});
+  var el=document.getElementById('al-list');
+  while(el.firstChild) el.removeChild(el.firstChild);
+
+  if(d.length===0){
+    var div=document.createElement('div');
+    div.className='empty';
+    div.innerHTML='<div class="ico">📚</div><p>沒有符合條件的筆記</p>';
+    el.appendChild(div); return;
   }
-  save(d);
-  document.getElementById('card-'+id).style.opacity = '0.4';
-  document.getElementById('card-'+id).style.pointerEvents = 'none';
-  setTimeout(()=>{ renderReview(); }, 400);
+
+  d.forEach(function(item){
+    var row=document.createElement('div');
+    row.className='lcard';
+
+    var body=document.createElement('div');
+    body.className='lbody';
+    body.innerHTML=lvBadge(item.level);
+
+    var lw=document.createElement('div');
+    lw.className='lw';
+    lw.textContent='❌ '+item.wrong;
+    body.appendChild(lw);
+
+    var lc=document.createElement('div');
+    lc.className='lc';
+    lc.textContent='✅ '+item.correct;
+    body.appendChild(lc);
+
+    var lm=document.createElement('div');
+    lm.className='lm';
+    lm.textContent=(item.mastered?'⭐ 已熟練':'下次複習：'+item.nextReview)+' · 加入於 '+item.createdAt;
+    body.appendChild(lm);
+
+    var del=document.createElement('button');
+    del.className='del';
+    del.title='刪除';
+    del.textContent='✕';
+    (function(id){del.onclick=function(){delItem(id)}})(item.id);
+
+    row.appendChild(body);
+    row.appendChild(del);
+    el.appendChild(row);
+  });
 }
 
-/* ── RENDER ALL ── */
-function renderAll() {
-  let d = db();
-  if (allFilter === 'mastered') d = d.filter(x=>x.mastered);
-  else if (allFilter !== 'all') d = d.filter(x=>(x.level||'初級')===allFilter);
-  d = [...d].sort((a,b)=>b.id-a.id);
-
-  const container = document.getElementById('all-cards');
-  if (d.length === 0) {
-    container.innerHTML = `<div class="empty-state"><div class="icon">📚</div><p>沒有符合條件的筆記</p></div>`;
-    return;
-  }
-  container.innerHTML = d.map(item=>{
-    const next = item.mastered ? '⭐ 已熟練' : `下次複習：${item.nextReview}`;
-    return `<div class="list-card">
-      <div class="list-card-body">
-        ${levelBadge(item.level)}
-        <div class="list-wrong">❌ ${esc(item.wrong)}</div>
-        <div class="list-correct">✅ ${esc(item.correct)}</div>
-        <div class="list-meta">${next} &nbsp;·&nbsp; 加入於 ${item.createdAt}</div>
-      </div>
-      <button class="del-btn" onclick="deleteItem(${item.id})" title="刪除">✕</button>
-    </div>`;
-  }).join('');
-}
-
-function deleteItem(id) {
-  if (!confirm('確定刪除這筆筆記？')) return;
-  save(db().filter(x=>x.id!==id));
+function delItem(id){
+  if(!confirm('確定刪除這筆筆記？')) return;
+  setDB(getDB().filter(function(x){return x.id!==id}));
   renderAll(); renderStats();
-  showToast('已刪除');
+  toast('已刪除');
 }
 
-/* ── AI PARSE ── */
-async function parseWithAI() {
-  const text = document.getElementById('paste-input').value.trim();
-  if (!text) { showToast('請先貼上學習軟體的輸出'); return; }
-  const key = getKey();
-  if (!key) { showToast('請先儲存你的 API Key'); return; }
+async function doparse(){
+  var text=(document.getElementById('paste-in').value||'').trim();
+  if(!text){toast('請先貼上學習軟體的輸出');return}
+  var key=getKey();
+  if(!key){toast('請先儲存你的 API Key');return}
 
-  document.getElementById('parse-btn').disabled = true;
+  document.getElementById('parse-btn').disabled=true;
   document.getElementById('loading').classList.add('show');
-  document.getElementById('preview').style.display = 'none';
+  document.getElementById('preview').style.display='none';
 
-  const prompt = `你是一個英文學習助理。請從以下文字中提取資訊，並嚴格只回傳 JSON，不要有任何其他文字。
+  var prompt='你是英文學習助理。從以下文字提取資訊，只回傳 JSON，不要其他文字或 markdown。\n\n輸入：\n'+text+'\n\n回傳格式：\n{"wrong":"錯誤句","correct":"正確句","explanation":"中文解釋（1-3句）","level":"初級或中級或高級","examples":["例句1","例句2"]}\n\n規則：level 只能是 初級/中級/高級；examples 最多2個；找不到填空字串或空陣列；只回傳 JSON。';
 
-輸入文字：
-${text}
-
-請回傳這個格式的 JSON：
-{
-  "wrong": "錯誤句子",
-  "correct": "正確句子",
-  "explanation": "中文解釋（一到三句話）",
-  "level": "初級或中級或高級",
-  "examples": ["例句1", "例句2"]
-}
-
-規則：
-- level 只能是「初級」、「中級」或「高級」其中之一
-- examples 陣列最多2個元素
-- 如果找不到某欄位，填入空字串或空陣列
-- 只回傳 JSON，不要 markdown 格式`;
-
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': key,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
+  try{
+    var res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':key,
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
       },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 600,
-        messages: [{ role: 'user', content: prompt }]
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:600,
+        messages:[{role:'user',content:prompt}]
       })
     });
-
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || '解析失敗');
-
-    const raw = data.content[0].text.trim();
-    const clean = raw.replace(/```json|```/g,'').trim();
-    const parsed = JSON.parse(clean);
-
-    document.getElementById('p-wrong').value = parsed.wrong || '';
-    document.getElementById('p-correct').value = parsed.correct || '';
-    document.getElementById('p-explanation').value = parsed.explanation || '';
-    document.getElementById('p-level').value = ['初級','中級','高級'].includes(parsed.level) ? parsed.level : '初級';
-    document.getElementById('p-examples').value = (parsed.examples||[]).join('\n');
-
-    document.getElementById('preview').style.display = 'block';
-    showToast('✓ 解析完成！請確認後儲存');
-  } catch(e) {
-    showToast('解析失敗：' + e.message);
-    console.error(e);
-  } finally {
-    document.getElementById('parse-btn').disabled = false;
+    var data=await res.json();
+    if(!res.ok) throw new Error((data.error&&data.error.message)||'解析失敗');
+    var raw=data.content[0].text.trim().replace(/```json|```/g,'').trim();
+    var p=JSON.parse(raw);
+    document.getElementById('pw').value=p.wrong||'';
+    document.getElementById('pc').value=p.correct||'';
+    document.getElementById('pe').value=p.explanation||'';
+    var lv=p.level;
+    if(lv!=='初級'&&lv!=='中級'&&lv!=='高級') lv='初級';
+    document.getElementById('pl').value=lv;
+    document.getElementById('pex').value=(p.examples||[]).join('\n');
+    document.getElementById('preview').style.display='block';
+    toast('✓ 解析完成！請確認後儲存');
+  }catch(e){
+    toast('解析失敗：'+e.message);
+  }finally{
+    document.getElementById('parse-btn').disabled=false;
     document.getElementById('loading').classList.remove('show');
   }
 }
 
-/* ── SAVE ENTRY ── */
-function saveEntry() {
-  const wrong = document.getElementById('p-wrong').value.trim();
-  const correct = document.getElementById('p-correct').value.trim();
-  if (!wrong || !correct) { showToast('錯誤句子和正確句子不能為空'); return; }
-
-  const examples = document.getElementById('p-examples').value
-    .split('\n').map(s=>s.trim()).filter(Boolean);
-
-  const d = db();
-  const t = today();
+function saveEntry(){
+  var wrong=(document.getElementById('pw').value||'').trim();
+  var correct=(document.getElementById('pc').value||'').trim();
+  if(!wrong||!correct){toast('錯誤句子和正確句子不能為空');return}
+  var examples=(document.getElementById('pex').value||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  var d=getDB();
+  var t=today();
   d.push({
-    id: Date.now(),
-    wrong, correct,
-    explanation: document.getElementById('p-explanation').value.trim(),
-    level: document.getElementById('p-level').value,
-    examples,
-    createdAt: t,
-    nextReview: addDays(t, SR_DAYS[0]),
-    reviewIndex: 0,
-    mastered: false
+    id:Date.now(),
+    wrong:wrong,correct:correct,
+    explanation:(document.getElementById('pe').value||'').trim(),
+    level:document.getElementById('pl').value||'初級',
+    examples:examples,
+    createdAt:t,
+    nextReview:addDays(t,SR[0]),
+    reviewIndex:0,
+    mastered:false
   });
-  save(d);
-
-  document.getElementById('paste-input').value = '';
-  document.getElementById('preview').style.display = 'none';
-  showToast('✅ 已儲存！明天開始複習');
+  setDB(d);
+  document.getElementById('paste-in').value='';
+  document.getElementById('preview').style.display='none';
+  toast('✅ 已儲存！明天開始複習');
   renderStats();
 }
 
-/* ── HELPERS ── */
-function esc(s) {
-  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-}
-
-let toastTimer;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
-}
-
-/* ── INIT ── */
 renderStats();
 </script>
 </body>
